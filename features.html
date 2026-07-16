@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXIAM Feature Inventory</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{50:'#f5f7ff',100:'#ebf0ff',200:'#d6e0ff',300:'#b3c7ff',400:'#85a3ff',500:'#5c7cfa',600:'#425cf3',700:'#2b3ee4',800:'#1e29bc',900:'#141c91'}},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Inter',sans-serif}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  .dark ::-webkit-scrollbar-thumb{background:#334155;border-radius:9999px}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9999px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{text-align:left;padding:6px 10px;border-bottom:2px solid #e2e8f0;font-weight:600;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  .dark th{border-color:#334155;color:#94a3b8}
+  td{padding:6px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+  .dark td{border-color:#1e293b}
+  tr:hover td{background:#f8fafc}
+  .dark tr:hover td{background:#0f172a}
+  .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:3px;font-weight:600}
+  .tag-green{background:#dcfce7;color:#166534}
+  .tag-amber{background:#fef3c7;color:#92400e}
+  .tag-blue{background:#dbeafe;color:#1e40af}
+  .tag-red{background:#fee2e2;color:#991b1b}
+  .tag-purple{background:#f3e8ff;color:#6b21a8}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:3px;font-size:11px}
+  .dark code{background:#1e293b;color:#e2e8f0}
+  pre{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;overflow-x:auto;font-size:11px;line-height:1.6}
+  .dark pre{background:#0f172a;border-color:#1e293b}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen">
+
+<!-- HEADER -->
+<header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="bg-brand-600 text-white p-1.5 rounded-lg"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7"/></svg></div>
+      <div><h1 class="text-base font-extrabold text-brand-600 dark:text-brand-400">NEXIAM</h1><p class="text-[10px] text-slate-400">Feature Inventory · Jul 14, 2026</p></div>
+    </div>
+    <div class="flex items-center gap-2 text-[10px]">
+      <a href="index.html" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/30">🏠 Home</a>
+      <a href="wireframes/index.html" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/30">🎨 Wireframes</a>
+      <a href="features.html" class="px-2 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 font-semibold">📋 Features</a>
+      <a href="gantt.html" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/30">📅 Gantt</a>
+      <button onclick="document.documentElement.classList.toggle('dark')" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+<!-- INFO BANNER -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+  <div class="flex items-start gap-3">
+    <span class="text-2xl">📋</span>
+    <div>
+      <h2 class="text-lg font-bold">NEXIAM Feature Inventory</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><strong>Source:</strong> SecureCAT v2 codebase (routes, models, controllers, Svelte pages) + NEXIAM Scope &amp; Limitations</p>
+      <p class="text-xs text-slate-500 dark:text-slate-400"><strong>Purpose:</strong> Exhaustive mapping of what's built, what to extend/correct, and what to build from scratch.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY BAR -->
+<div class="grid grid-cols-4 gap-3">
+  <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+    <span class="text-2xl font-extrabold text-emerald-500 block">~30</span>
+    <span class="text-[10px] text-slate-400 uppercase font-semibold">Carry Forward</span>
+  </div>
+  <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+    <span class="text-2xl font-extrabold text-amber-500 block">~16</span>
+    <span class="text-[10px] text-slate-400 uppercase font-semibold">Extend / Correct</span>
+  </div>
+  <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+    <span class="text-2xl font-extrabold text-rose-500 block">11</span>
+    <span class="text-[10px] text-slate-400 uppercase font-semibold">Build from Scratch</span>
+  </div>
+  <div class="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+    <span class="text-2xl font-extrabold text-slate-400 block">~3</span>
+    <span class="text-[10px] text-slate-400 uppercase font-semibold">Remove</span>
+  </div>
+</div>
+
+<!-- SECTION A -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+  <div class="bg-emerald-50 dark:bg-emerald-950/30 px-4 py-3 border-b border-emerald-200 dark:border-emerald-900/50">
+    <h2 class="text-sm font-bold text-emerald-800 dark:text-emerald-300">SECTION A: BUILT — Carry Forward As-Is</h2>
+    <p class="text-[11px] text-emerald-600 dark:text-emerald-500">These SecureCAT features match NEXIAM's scope directly. Minimal or no changes needed.</p>
+  </div>
+  <div class="p-4 space-y-5">
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">A.1 Staff Authentication &amp; Profile</h3>
+      <table><thead><tr><th>Feature</th><th>SecureCAT Code</th><th>NEXIAM Status</th></tr></thead><tbody>
+        <tr><td>Staff login (email + password)</td><td><code>AuthController@create/store</code>, <code>auth.login</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Staff logout</td><td><code>AuthController@destroy</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Google OAuth login</td><td><code>GoogleAuthController@redirect/callback</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Profile management (self-service)</td><td><code>ProfileController@edit/update</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Password change</td><td><code>ProfileController@updatePassword</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">A.2 Public Application Form</h3>
+      <table><thead><tr><th>Feature</th><th>SecureCAT Code</th><th>NEXIAM Status</th></tr></thead><tbody>
+        <tr><td>Public application submission</td><td><code>ApplicationController@create/store</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Success confirmation page</td><td><code>ApplicationController@success</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Privacy policy display</td><td><code>PrivacyPolicyController@active</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">A.3 Applications Management</h3>
+      <table><thead><tr><th>Feature</th><th>SecureCAT Code</th><th>NEXIAM Status</th></tr></thead><tbody>
+        <tr><td>Applications index (table view)</td><td><code>ApplicationController@index</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Create application (staff-side)</td><td><code>ApplicationController@create/storeAdmin</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Edit application</td><td><code>ApplicationController@edit/updateAdmin</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>View application details</td><td><code>ApplicationController@show</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Accept application</td><td><code>ApplicationController@accept</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Dismiss application</td><td><code>ApplicationController@dismiss</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Reopen application</td><td><code>ApplicationController@reopen</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Bulk accept/dismiss/reopen</td><td><code>ApplicationController@bulk*</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Bulk applicant import (CSV)</td><td><code>ApplicationImportController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Admission slip generation (single)</td><td><code>ApplicationController@admissionSlip</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Admission slip generation (bulk)</td><td><code>ApplicationController@admissionSlipBulkPrint</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Resend setup email</td><td><code>ApplicationController@resendSetupEmail</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">A.4 Institutional Administration</h3>
+      <table><thead><tr><th>Feature</th><th>SecureCAT Code</th><th>NEXIAM Status</th></tr></thead><tbody>
+        <tr><td>User management CRUD</td><td><code>UserController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Course management CRUD</td><td><code>CourseController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Room management CRUD</td><td><code>RoomController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Academic year CRUD</td><td><code>AcademicYearController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Privacy policy CRUD</td><td><code>PrivacyPolicyController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Institution branding</td><td><code>InstitutionController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>System settings</td><td><code>SettingsController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Reports index + export</td><td><code>ReportController</code></td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION B -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+  <div class="bg-amber-50 dark:bg-amber-950/30 px-4 py-3 border-b border-amber-200 dark:border-amber-900/50">
+    <h2 class="text-sm font-bold text-amber-800 dark:text-amber-300">SECTION B: BUILT — Extend or Correct for NEXIAM</h2>
+    <p class="text-[11px] text-amber-600 dark:text-amber-500">These features exist in SecureCAT but need changes to align with NEXIAM's scope.</p>
+  </div>
+  <div class="p-4 space-y-5">
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.1 Applicant Portal</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Token-based account setup</td><td>Identifier key authentication (unique ID at registration)</td><td><span class="tag tag-amber">MODIFY</span> Replace token with identifier key login</td></tr>
+        <tr><td>AI Companion widget (course recs)</td><td>RAG Chatbot — policy Q&amp;A ONLY, declines below confidence</td><td><span class="tag tag-red">REPLACE</span> AI Companion → policy-only RAG Chatbot</td></tr>
+        <tr><td>Portal dashboard (status, slip)</td><td>Same + email notification prefs, mobile-first responsive</td><td><span class="tag tag-amber">EXTEND</span> Add notification prefs, mobile layout</td></tr>
+        <tr><td>Application editing</td><td>Same — applicant can edit own application</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Admission slip PDF download</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.2 Exam Sessions &amp; Scheduling</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Exam session lifecycle</td><td>Same (create→publish→start→complete)</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>AI Schedule Assistant</td><td>Human-gated AI scheduling (same pattern)</td><td><span class="tag tag-green">CARRY FORWARD</span> Rename to "Scheduling Assistant"</td></tr>
+        <tr><td>Session assignment</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Exam monitoring dashboard</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>—</td><td>Proctor as DUTY OVERLAY (not distinct role)</td><td><span class="tag tag-blue">ADD</span> Temporary assignment mechanism</td></tr>
+        <tr><td>—</td><td>Schedule visibility for Program Heads</td><td><span class="tag tag-blue">ADD</span> Program Head schedule view</td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.3 Proctoring</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>My Sessions list for proctors</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Session Roster (attendance)</td><td>Same + offline resilience via PWA service-worker</td><td><span class="tag tag-amber">EXTEND</span> PWA caching for offline attendance</td></tr>
+        <tr><td>Attendance recording (indiv + bulk)</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Session start/close/extend</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.4 Grading &amp; Scoring</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Grading sessions with workflow states</td><td>Same session structure</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Manual score input (per-applicant)</td><td>Same — counselor can manually enter scores</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>CSV score import</td><td><strong>Computer-vision OMR</strong> — scan sheets, detect bubbles, auto-grade</td><td><span class="tag tag-red">REPLACE</span> CSV import → real OMR image scanning</td></tr>
+        <tr><td>Score editing/deleting</td><td>Same — with audit trail</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Aptitude areas (sub-test defs)</td><td>Keep for ICAT sub-test mapping</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Rating scales</td><td>Same — score interpretation</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.5 Release Management</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Release/unrelease (indiv + bulk)</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Result sheet printing (PDF/DOCX)</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Result sheet templates (DOCX merge)</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>—</td><td>Email notification on release</td><td><span class="tag tag-blue">ADD</span> Trigger email to applicant</td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.6 Audit Trails</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Audit log viewer</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>Event logging (actor, IP, before/after)</td><td><strong>HMAC-SHA256 cryptographic chaining</strong></td><td><span class="tag tag-purple">UPGRADE</span> Add chain hash to existing model</td></tr>
+        <tr><td>—</td><td>Counselor decisions logged with engine name + version</td><td><span class="tag tag-blue">ADD</span> Engine-specific audit metadata</td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.7 Notifications</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>In-app notifications (staff + portal)</td><td>Same</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>—</td><td>Email notifications — schedule, results, status</td><td><span class="tag tag-blue">ADD</span> Email notification channel</td></tr>
+        <tr><td>—</td><td>In-app fallback messaging (applicant → staff)</td><td><span class="tag tag-blue">ADD</span> Lightweight messaging thread</td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.8 Roles &amp; RBAC</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td><code>super_admin</code></td><td>System IT Administrator</td><td><span class="tag tag-amber">RENAME</span></td></tr>
+        <tr><td><code>registrar_administrator</code></td><td>Registrar Administrator — same scope</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td><code>test_administrator</code></td><td>Split into Guidance Counselor + Guidance Administrator</td><td><span class="tag tag-red">SPLIT</span> Two distinct roles</td></tr>
+        <tr><td><code>proctor</code></td><td>Proctor as duty overlay (per session, not permanent)</td><td><span class="tag tag-red">REFACTOR</span> Remove permanent role, add assignment</td></tr>
+        <tr><td><code>staff</code></td><td>Registrar Staff</td><td><span class="tag tag-amber">RENAME</span></td></tr>
+        <tr><td><code>applicant</code></td><td>Applicant</td><td><span class="tag tag-green">CARRY FORWARD</span></td></tr>
+        <tr><td>—</td><td><strong>Program Head</strong> (new role) — quota pipeline, cluster matches</td><td><span class="tag tag-blue">ADD</span></td></tr>
+        <tr><td>—</td><td>Account creation delegated per office</td><td><span class="tag tag-blue">ADD</span> Scoped user creation</td></tr>
+      </tbody></table>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2">B.9 Direct Assessment (Walk-in Scoring)</h3>
+      <table><thead><tr><th>SecureCAT Has</th><th>NEXIAM Needs</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Direct assessment creation + scoring</td><td>Same — polished for faster one-go import pipeline</td><td><span class="tag tag-amber">EXTEND</span> Assign during import for batch speed</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION C -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+  <div class="bg-rose-50 dark:bg-rose-950/30 px-4 py-3 border-b border-rose-200 dark:border-rose-900/50">
+    <h2 class="text-sm font-bold text-rose-800 dark:text-rose-300">SECTION C: NOT BUILT — Build from Scratch</h2>
+    <p class="text-[11px] text-rose-600 dark:text-rose-500">These features exist in NEXIAM's scope but have NO equivalent in SecureCAT.</p>
+  </div>
+  <div class="p-4 space-y-5">
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.1 Computer-Vision OMR Scoring</h3>
+      <p class="text-xs text-slate-500 mt-1">Scan actual answer sheets via computer vision. Detect marked bubbles, compare against answer key, flag low-confidence items for human review.</p>
+      <div class="mt-3 grid grid-cols-2 gap-3 text-xs">
+        <div class="bg-slate-50 dark:bg-slate-950 p-3 rounded-lg">
+          <span class="font-semibold text-slate-500 block mb-1">Manuscript Reference</span>
+          <span>"A computer-vision engine scores scanned answer sheets in batches. Bubbles below a configurable confidence threshold are flagged for human verification." (Scope: OMR)</span>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-950 p-3 rounded-lg">
+          <span class="font-semibold text-slate-500 block mb-1">Dependencies</span>
+          <span>OpenCV/Python service or JS image processing. Answer sheet template with anchor corners (perspective correction). Guidance Office scanner or camera.</span>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Building Blocks</span>
+        <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+          <li>Image ingestion endpoint (upload scanned sheet)</li>
+          <li>Perspective correction (detect 4 anchor corners, warp to flat)</li>
+          <li>Bubble grid detection (contour → cell → filled/unfilled)</li>
+          <li>Answer key matching + scoring</li>
+          <li>Low-confidence flagging (borderline fill detection)</li>
+          <li>Integration with existing <code>ApplicantScore</code> model</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.2 RAG Chatbot (Policy-Only)</h3>
+      <p class="text-xs text-slate-500 mt-1">Retrieval-augmented generation chatbot. Retrieves from ISPSC institutional documents ONLY. Below confidence → declines to answer. Explicitly does NOT do course recommendations.</p>
+      <div class="mt-3 grid grid-cols-2 gap-3 text-xs">
+        <div class="bg-slate-50 dark:bg-slate-950 p-3 rounded-lg">
+          <span class="font-semibold text-slate-500 block mb-1">Manuscript Reference</span>
+          <span>"Retrieves applicant-specific information from the scheduling database and ISPSC institutional documents. Below retrieval confidence, it declines to answer." (Scope: AI Orchestration)</span>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-950 p-3 rounded-lg">
+          <span class="font-semibold text-slate-500 block mb-1">Dependencies</span>
+          <span>Vector database (Mixedbread embeddings already in SecureCAT). RAG pipeline. Confidence threshold logic. Policy document corpus.</span>
+        </div>
+      </div>
+      <div class="mt-3">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Building Blocks</span>
+        <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+          <li>Vector ingestion pipeline (reuse SecureCAT's <code>KnowledgeDocument</code> model)</li>
+          <li>RAG query endpoint (embed query → retrieve chunks → generate from context only)</li>
+          <li>Confidence gating (if top chunk similarity &lt; threshold → fallback)</li>
+          <li>Fallback → "I don't have that information, please contact Guidance Office"</li>
+          <li>Replaces SecureCAT's AI Companion (which did course recs)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.3 Admission Support Engine Registry</h3>
+      <p class="text-xs text-slate-500 mt-1">Model-agnostic engine interface (<code>AdmissionSupportEngine</code>). Models register via JSON manifest. Dashboard renders each engine's output in its own panel.</p>
+      <div class="mt-3">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Building Blocks</span>
+        <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+          <li><code>AdmissionSupportEngine</code> PHP interface</li>
+          <li><code>model_registry</code> migration (id, name, version, type, signal, manifest JSON, status, endpoint)</li>
+          <li><code>model_inference_results</code> migration (model_id, applicant_id, result JSON, timestamp)</li>
+          <li>Manifest JSON Schema + validator</li>
+          <li>Admin panel: Engine Manager (register, enable/disable, sandbox→active)</li>
+          <li>Dashboard engine loader: query active → call inference → render per visualization</li>
+          <li>Signal component library: bar-chart-ranked, scatter-plot, table-probability</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.4 Yukee Cluster Engine (Aptitude Profiling)</h3>
+      <p class="text-xs text-slate-500 mt-1">Adopts K-Means cluster definitions from Yukee et al. (2025). Static rule-matrix matching ICAT percentile ranks to 4 cluster labels. Deterministic cluster-to-program mapping table.</p>
+      <div class="mt-3">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Building Blocks</span>
+        <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+          <li>Rule-matrix class implementing <code>AdmissionSupportEngine</code></li>
+          <li>Clusters: Math-Dominant, Language-Dominant, Spatial-Dominant, Mixed/High-Across</li>
+          <li>Features: ICAT Math percentile, Logic percentile, Reading percentile, Subject percentile</li>
+          <li>Cluster-to-program mapping reference table (validated by Program Heads)</li>
+          <li>Scatter plot visualization component</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.5 BGE Interest Engine (Preference Matching)</h3>
+      <p class="text-xs text-slate-500 mt-1">Adopts BAAI/bge-base-en-v1.5 (768-dim, MIT license). Encodes applicant preferences + ISPSC program descriptions → cosine similarity ranking.</p>
+      <div class="mt-3">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Building Blocks</span>
+        <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+          <li>Python/FastAPI microservice with <code>sentence-transformers</code></li>
+          <li>One-time program description embedding (batch encode → store in DB)</li>
+          <li>At inference: encode preference → cosine similarity against stored embeddings → top-N</li>
+          <li>Horizontal bar chart visualization (sorted by similarity score)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.6 Triage Dashboard</h3>
+      <p class="text-xs text-slate-500 mt-1">Counselor decision-support screen showing TWO separate panels: (1) Aptitude cluster from Yukee + recommended programs, (2) Interest similarity from BGE. Counselor integrates both signals and decides. Every action logged.</p>
+      <div class="mt-3">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Building Blocks</span>
+        <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+          <li>Dashboard querying all active engines from registry</li>
+          <li>Dual-panel layout (left: aptitude, right: interest)</li>
+          <li>Dynamic component resolution per engine's declared visualization type</li>
+          <li>Counselor action buttons: Approve, Modify, Override, Defer</li>
+          <li>Engine label display + audit log integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.7 Program Head Dashboard</h3>
+      <p class="text-xs text-slate-500 mt-1">New role: Program Head. Sees their program's applicant pipeline — how many applied, scored, matched. Quota monitoring. Pre-enrollment visibility. <strong>Read-only</strong> — no modify access.</p>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.8 Guidance Counselor Dashboard</h3>
+      <p class="text-xs text-slate-500 mt-1">Separate from Guidance Administrator. Counselor accesses: Triage Dashboard, OMR scoring, result release, consultation notes. Cannot manage user accounts or system settings.</p>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.9 Email Notifications</h3>
+      <p class="text-xs text-slate-500 mt-1">Automated email delivery: exam schedule, result release, status updates. Triggers on system events. Uses existing email infra (Stalwart + ElasticEmail).</p>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.10 In-App Messaging</h3>
+      <p class="text-xs text-slate-500 mt-1">Lightweight messaging: (1) Inter-office Guidance ↔ Registrar coordination, (2) Applicant fallback when RAG chatbot can't answer.</p>
+    </div>
+
+    <div class="border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+      <h3 class="text-sm font-bold text-rose-700 dark:text-rose-400">C.11 HMAC-SHA256 Chained Audit Trail</h3>
+      <p class="text-xs text-slate-500 mt-1">Every audit event's hash includes the previous event's hash. Tampering breaks the chain — structurally detectable. Upgrades SecureCAT's existing flat audit log.</p>
+      <ul class="text-xs mt-1 space-y-1 ml-4 list-disc text-slate-600 dark:text-slate-400">
+        <li>Add <code>chain_hash</code> column to <code>audit_logs</code></li>
+        <li>On insert: HMAC-SHA256(event data + previous chain_hash + server secret)</li>
+        <li>Verification endpoint: validate entire chain integrity</li>
+        <li>Tamper flag on dashboard if chain breaks</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION D -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+  <div class="bg-slate-100 dark:bg-slate-800 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+    <h2 class="text-sm font-bold text-slate-600 dark:text-slate-300">SECTION D: REMOVE — Not in NEXIAM Scope</h2>
+  </div>
+  <div class="p-4">
+    <table><thead><tr><th>Feature</th><th>Reason</th></tr></thead><tbody>
+      <tr><td>AI Companion course recommendations</td><td>Replaced by policy-only RAG Chatbot + separate Admission Support Engines</td></tr>
+      <tr><td>Multi-tenant database segregation</td><td>NEXIAM is single-campus (ISPSC Tagudin only)</td></tr>
+      <tr><td>Admission Slip Templates (deprecated)</td><td>Already deprecated — removed during migration</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- SECTION E -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+  <div class="bg-brand-50 dark:bg-brand-950/30 px-4 py-3 border-b border-brand-200 dark:border-brand-900/50">
+    <h2 class="text-sm font-bold text-brand-800 dark:text-brand-300">SECTION E: Build Priority (RAD Rapid Construction)</h2>
+  </div>
+  <div class="p-4">
+    <table><thead><tr><th>Priority</th><th>Timeline</th><th>Features</th><th>Rationale</th></tr></thead><tbody>
+      <tr>
+        <td><span class="tag tag-red">P0</span></td>
+        <td class="text-xs">Week 1–3</td>
+        <td class="text-xs">OMR engine, RBAC refactor, Applicant Portal (identifier key + mobile), Email Notifications</td>
+        <td class="text-xs text-slate-500">Core pipeline without which the system doesn't function</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-amber">P1</span></td>
+        <td class="text-xs">Week 3–5</td>
+        <td class="text-xs">RAG Chatbot (policy-only), Audit Trail (HMAC), Program Head + Guidance Counselor roles/dashboards</td>
+        <td class="text-xs text-slate-500">High visibility, defense-critical</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-blue">P2</span></td>
+        <td class="text-xs">Week 5–7</td>
+        <td class="text-xs">Engine Registry, Yukee Cluster Engine, BGE Interest Engine, Triage Dashboard</td>
+        <td class="text-xs text-slate-500">Central to research contribution but technically separable</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-green">P3</span></td>
+        <td class="text-xs">Week 7–8</td>
+        <td class="text-xs">In-App Messaging, Proctoring offline resilience, Engine Manager admin panel</td>
+        <td class="text-xs text-slate-500">Quality-of-life features, polish</td>
+      </tr>
+    </tbody></table>
+  </div>
+</div>
+
+<div class="text-center pb-8">
+  <p class="text-[10px] text-slate-400">Derived from actual SecureCAT v2 code (routes/web.php, 25 models, 50+ Svelte pages) cross-referenced against NEXIAM Phase 3 Manuscript Working Sections.</p>
+</div>
+
+</main>
+</body>
+</html>
